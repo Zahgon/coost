@@ -11,110 +11,35 @@
 
 namespace os {
 
-fastring env(const char* name) {
-    fastring s(64);
-    DWORD r = GetEnvironmentVariableA(name, (char*)s.data(), 64);
-    s.resize(r);
-    if (r > 64) {
-        GetEnvironmentVariableA(name, (char*)s.data(), r);
-        s.resize(r - 1);
-    }
-    return s;
-}
+fastring env(const char* name) { __builtin_trap() /* STUB: not implemented */; }
 
-bool env(const char* name, const char* value) {
-    return SetEnvironmentVariableA(name, value) == TRUE;
-}
+bool env(const char* name, const char* value) { __builtin_trap() /* STUB: not implemented */; }
 
-inline void backslash_to_slash(fastring& s) {
-    std::for_each((char*)s.data(), (char*)s.data() + s.size(), [](char& c){
-        if (c == '\\') c = '/';
-    });
-}
+inline void backslash_to_slash(fastring& s) { __builtin_trap() /* STUB: not implemented */; }
 
-fastring homedir() {
-    fastring s = os::env("USERPROFILE"); // SYSTEMDRIVE + HOMEPATH
-    backslash_to_slash(s);
-    return s;
-}
+fastring homedir() { __builtin_trap() /* STUB: not implemented */; }
 
-fastring cwd() {
-    fastring s(64);
-    DWORD r = GetCurrentDirectoryA(64, (char*)s.data());
-    s.resize(r);
-    if (r > 64) {
-        GetCurrentDirectoryA(r, (char*)s.data());
-        s.resize(r - 1);
-    }
-    if (!(s.size() > 1 && s[0] == '\\' && s[1] == '\\')) backslash_to_slash(s);
-    return s;
-}
+fastring cwd() { __builtin_trap() /* STUB: not implemented */; }
 
-static fastring _get_module_path() {
-    DWORD n = 128, r = 0;
-    fastring s(128);
-    while (true) {
-        r = GetModuleFileNameA(NULL, (char*)s.data(), n);
-        if (r < n) { s.resize(r); break; }
-        n <<= 1;
-        s.reserve(n);
-    }
-    return s;
-}
+static fastring _get_module_path() { __builtin_trap() /* STUB: not implemented */; }
 
-fastring exepath() {
-    fastring s = _get_module_path();
-    if (!(s.size() > 1 && s[0] == '\\' && s[1] == '\\')) backslash_to_slash(s);
-    return s;
-}
+fastring exepath() { __builtin_trap() /* STUB: not implemented */; }
 
-fastring exedir() {
-    fastring s = _get_module_path();
-    size_t n = s.rfind('\\');
-    if (n != s.npos && n != 0) {
-        if (s[n - 1] != ':') {
-            s[n] = '\0';
-            s.resize(n);
-        } else {
-            s.resize(n + 1);
-            if (s.capacity() > n + 1) s[n + 1] = '\0';
-        }
-    }
+fastring exedir() { __builtin_trap() /* STUB: not implemented */; }
 
-    if (!(s.size() > 1 && s[0] == '\\' && s[1] == '\\')) backslash_to_slash(s);
-    return s;
-}
+fastring exename() { __builtin_trap() /* STUB: not implemented */; }
 
-fastring exename() {
-    fastring s = _get_module_path();
-    return s.substr(s.rfind('\\') + 1);
-}
+int pid() { __builtin_trap() /* STUB: not implemented */; }
 
-int pid() {
-    return (int) GetCurrentProcessId();
-}
+int cpunum() { __builtin_trap() /* STUB: not implemented */; }
 
-int cpunum() {
-    SYSTEM_INFO info;
-    GetSystemInfo(&info);
-    return (int) info.dwNumberOfProcessors;
-}
+size_t pagesize() { __builtin_trap() /* STUB: not implemented */; }
 
-size_t pagesize() {
-    SYSTEM_INFO info;
-    GetSystemInfo(&info);
-    return (size_t) info.dwPageSize;
-}
+void daemon() { __builtin_trap() /* STUB: not implemented */; }
 
-void daemon() {}
+sig_handler_t signal(int sig, sig_handler_t handler, int) { __builtin_trap() /* STUB: not implemented */; }
 
-sig_handler_t signal(int sig, sig_handler_t handler, int) {
-    return ::signal(sig, handler);
-}
-
-bool system(const char* cmd) {
-    return ::system(cmd) != -1;
-}
+bool system(const char* cmd) { __builtin_trap() /* STUB: not implemented */; }
 
 } // os
 

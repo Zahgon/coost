@@ -36,48 +36,16 @@ namespace color {
 std::once_flag g_h_flag;
 static HANDLE g_h;
 
-inline HANDLE cout_handle() {
-    std::call_once(g_h_flag, []() {
-        g_h = GetStdHandle(STD_OUTPUT_HANDLE);
-    });
-    return g_h;
-}
+inline HANDLE cout_handle() { __builtin_trap() /* STUB: not implemented */; }
 
-static bool has_vterm() {
-    if (!os::env("TERM").empty()) return true;
-  #ifdef ENABLE_VIRTUAL_TERMINAL_PROCESSING
-    auto h = cout_handle();
-    DWORD mode = 0;
-    if (h && GetConsoleMode(h, &mode)) {
-        mode |= ENABLE_VIRTUAL_TERMINAL_PROCESSING;
-        if (SetConsoleMode(h, mode)) return true;
-    }
-    return false;
-  #else
-    return false;
-  #endif
-}
+static bool has_vterm() { __builtin_trap() /* STUB: not implemented */; }
 
 std::once_flag g_vterm_flag;
 static int g_vterm;
 
-inline bool ansi_esc_seq_enabled() {
-    if (g_vterm == 0) {
-        std::call_once(g_vterm_flag, []() {
-            g_vterm = has_vterm() ? 1 : -1;
-        });
-    }
-    return g_vterm > 0;
-}
+inline bool ansi_esc_seq_enabled() { __builtin_trap() /* STUB: not implemented */; }
 
-inline int get_default_color() {
-    CONSOLE_SCREEN_BUFFER_INFO buf;
-    auto h = cout_handle();
-    if (h && GetConsoleScreenBufferInfo(h, &buf)) {
-        return buf.wAttributes & 0x0f;
-    } 
-    return 0;
-}
+inline int get_default_color() { __builtin_trap() /* STUB: not implemented */; }
 
 } // color
 } // co
@@ -101,28 +69,15 @@ static const int fgi[16] = {
     FOREGROUND_INTENSITY | FOREGROUND_BLUE | FOREGROUND_GREEN | FOREGROUND_RED,
 };
 
-std::ostream& operator<<(std::ostream& os, color::Color c) {
-    if (color::ansi_esc_seq_enabled()) return os << fg[c];
-    os.flush();
-    auto h = color::cout_handle();
-    if (h) SetConsoleTextAttribute(h, (WORD)fgi[c]);
-    return os;
-}
+std::ostream& operator<<(std::ostream& os, color::Color c) { __builtin_trap() /* STUB: not implemented */; }
 
 // ANSI color sequence may be not supported on windows
-fastream& operator<<(fastream& s, color::Color c) {
-    if (color::ansi_esc_seq_enabled()) s << fg[c];
-    return s;
-}
+fastream& operator<<(fastream& s, color::Color c) { __builtin_trap() /* STUB: not implemented */; }
 
 #else
-std::ostream& operator<<(std::ostream& os, color::Color c) {
-    return os << fg[c];
-}
+std::ostream& operator<<(std::ostream& os, color::Color c) { __builtin_trap() /* STUB: not implemented */; }
 
-fastream& operator<<(fastream& s, color::Color c) {
-    return s << fg[c];
-}
+fastream& operator<<(fastream& s, color::Color c) { __builtin_trap() /* STUB: not implemented */; }
 #endif
 
 namespace co {
@@ -131,31 +86,15 @@ namespace xx {
 std::once_flag g_m_flag;
 static std::mutex* g_m;
 
-inline std::mutex& cmutex() {
-    std::call_once(g_m_flag, []() {
-        g_m = co::_make_rootic<std::mutex>();
-    });
-    return *g_m;
-}
+inline std::mutex& cmutex() { __builtin_trap() /* STUB: not implemented */; }
 
 static __thread fastream* g_s;
 
-inline fastream& cstream() {
-    return g_s ? *g_s : *(g_s = co::_make_rootic<fastream>(256));
-}
+inline fastream& cstream() { __builtin_trap() /* STUB: not implemented */; }
 
-Cout::Cout() : s(cstream()) {
-    n = s.size();
-}
+Cout::Cout() : s(cstream()) { __builtin_trap() /* STUB: not implemented */; }
 
-Cout::~Cout() {
-    s << '\n';
-    {
-        std::lock_guard<std::mutex> m(cmutex());
-        ::fwrite(s.data() + n, 1, s.size() - n, stdout);
-        s.resize(n);
-    }
-}
+Cout::~Cout() { __builtin_trap() /* STUB: not implemented */; }
 
 } // xx
 } // co

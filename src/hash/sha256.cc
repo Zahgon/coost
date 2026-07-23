@@ -7,17 +7,7 @@
 
 #include "co/hash/sha256.h"
 
-void sha256_init(sha256_ctx_t* p) {
-    p->state[0] = 0x6a09e667;
-    p->state[1] = 0xbb67ae85;
-    p->state[2] = 0x3c6ef372;
-    p->state[3] = 0xa54ff53a;
-    p->state[4] = 0x510e527f;
-    p->state[5] = 0x9b05688c;
-    p->state[6] = 0x1f83d9ab;
-    p->state[7] = 0x5be0cd19;
-    p->count = 0;
-}
+void sha256_init(sha256_ctx_t* p) { __builtin_trap() /* STUB: not implemented */; }
 
 #define rotlFixed(x, n) (((x) << (n)) | ((x) >> (32 - (n))))
 #define rotrFixed(x, n) (((x) >> (n)) | ((x) << (32 - (n))))
@@ -67,89 +57,17 @@ static const uint32 K[64] = {
     0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
 };
 
-inline void sha256_transform(uint32* state, const uint32* data) {
-    uint32 W[16];
-    unsigned j;
-    uint32 T[8];
-    for (j = 0; j < 8; j++) T[j] = state[j];
-    for (j = 0; j < 64; j += 16) {
-        RX_8(0); RX_8(8);
-    }
-    for (j = 0; j < 8; j++) state[j] += T[j];
-}
+inline void sha256_transform(uint32* state, const uint32* data) { __builtin_trap() /* STUB: not implemented */; }
 
 #undef S0
 #undef S1
 #undef s0
 #undef s1
 
-inline void sha256_write_byte_block(sha256_ctx_t* p) {
-    uint32 data32[16];
-    unsigned i;
-    for (i = 0; i < 16; i++)
-        data32[i] =
-        ((uint32)(p->buffer[i * 4]) << 24) +
-        ((uint32)(p->buffer[i * 4 + 1]) << 16) +
-        ((uint32)(p->buffer[i * 4 + 2]) << 8) +
-        ((uint32)(p->buffer[i * 4 + 3]));
-    sha256_transform(p->state, data32);
-}
+inline void sha256_write_byte_block(sha256_ctx_t* p) { __builtin_trap() /* STUB: not implemented */; }
 
-void sha256_update(sha256_ctx_t* p, const void* s, size_t n) {
-    const uint8* data = (const uint8*)s;
-    uint32 pos = (uint32)p->count & 0x3F;
-    while (n > 0) {
-        p->buffer[pos++] = *data++;
-        ++p->count;
-        --n;
-        if (pos == 64) {
-            pos = 0;
-            sha256_write_byte_block(p);
-        }
-    }
-}
+void sha256_update(sha256_ctx_t* p, const void* s, size_t n) { __builtin_trap() /* STUB: not implemented */; }
 
-void sha256_final(sha256_ctx_t* p, uint8 res[32]) {
-    uint64 nbits = (p->count << 3);
-    uint32 pos = (uint32)p->count & 0x3F;
-    unsigned i;
+void sha256_final(sha256_ctx_t* p, uint8 res[32]) { __builtin_trap() /* STUB: not implemented */; }
 
-    p->buffer[pos++] = 0x80;
-    while (pos != (64 - 8)) {
-        pos &= 0x3F;
-        if (pos == 0) sha256_write_byte_block(p);
-        p->buffer[pos++] = 0;
-    }
-    for (i = 0; i < 8; ++i) {
-        p->buffer[pos++] = (uint8)(nbits >> 56);
-        nbits <<= 8;
-    }
-    sha256_write_byte_block(p);
-
-    for (i = 0; i < 8; ++i) {
-        *res++ = (uint8)(p->state[i] >> 24);
-        *res++ = (uint8)(p->state[i] >> 16);
-        *res++ = (uint8)(p->state[i] >> 8);
-        *res++ = (uint8)(p->state[i]);
-    }
-}
-
-void sha256sum(const void* s, size_t n, char res[64]) {
-    uint8 buf[32];
-    sha256digest(s, n, (char*)buf);
-
-    char* x = res;
-    for (int i = 0; i < 32; i += 4) {
-        #define hex_tb "0123456789abcdef"
-        x[0] = hex_tb[buf[i] >> 4];
-        x[1] = hex_tb[buf[i] & 0x0f];
-        x[2] = hex_tb[buf[i + 1] >> 4];
-        x[3] = hex_tb[buf[i + 1] & 0x0f];
-        x[4] = hex_tb[buf[i + 2] >> 4];
-        x[5] = hex_tb[buf[i + 2] & 0x0f];
-        x[6] = hex_tb[buf[i + 3] >> 4];
-        x[7] = hex_tb[buf[i + 3] & 0x0f];
-        x += 8;
-        #undef hex_tb
-    }
-}
+void sha256sum(const void* s, size_t n, char res[64]) { __builtin_trap() /* STUB: not implemented */; }

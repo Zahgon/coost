@@ -13,74 +13,25 @@ namespace co {
 namespace xx {
 
 struct Error {
-    Error() : s(4096) {}
+    Error() : s(4096) { __builtin_trap() /* STUB: not implemented */; }
     fastream s;
     co::hash_map<int, uint32> pos;
 };
 
 static __thread Error* g_err = 0;
 
-inline Error& error() {
-    return g_err ? *g_err : *(g_err = co::_make_static<Error>());
-}
+inline Error& error() { __builtin_trap() /* STUB: not implemented */; }
 
 } // xx
 
 #ifdef _WIN32
-int error() { return ::GetLastError(); }
-void error(int e) { ::SetLastError(e); }
+int error() { __builtin_trap() /* STUB: not implemented */; }
+void error(int e) { __builtin_trap() /* STUB: not implemented */; }
 
-const char* strerror(int e) {
-    if (e == ETIMEDOUT || e == WSAETIMEDOUT) return "Timed out.";
-
-    auto& err = xx::error();
-    auto it = err.pos.find(e);
-    if (it != err.pos.end()) return err.s.data() + it->second;
-
-    const uint32 pos = (uint32) err.s.size();
-    char* s = 0;
-    FormatMessageA(
-        FORMAT_MESSAGE_ALLOCATE_BUFFER |
-        FORMAT_MESSAGE_FROM_SYSTEM |
-        FORMAT_MESSAGE_IGNORE_INSERTS,
-        0, e,
-        MAKELANGID(LANG_ENGLISH /*LANG_NEUTRAL*/, SUBLANG_DEFAULT),
-        (LPSTR)&s, 0, 0
-    );
-
-    if (s) {
-        err.s << s << '\0';
-        LocalFree(s);
-        char* p = (char*) strchr(err.s.data() + pos, '\r');
-        if (p) *p = '\0';
-    } else {
-        err.s << "Unknown error " << e << '\0';
-    }
-
-    err.pos[e] = pos;
-    return err.s.data() + pos;
-}
+const char* strerror(int e) { __builtin_trap() /* STUB: not implemented */; }
 
 #else
-const char* strerror(int e) {
-    if (e == ETIMEDOUT) return "Timed out";
-
-    auto& err = xx::error();
-    auto it = err.pos.find(e);
-    if (it != err.pos.end()) return err.s.data() + it->second;
-
-    const uint32 pos = (uint32) err.s.size();
-    char buf[256] = { 0 };
-    auto r = ::strerror_r(e, buf, sizeof(buf));
-    if (buf[0]) {
-        err.s << buf << '\0';
-    } else {
-        err.s << r << '\0';
-    }
-
-    err.pos[e] = pos;
-    return err.s.data() + pos;
-}
+const char* strerror(int e) { __builtin_trap() /* STUB: not implemented */; }
 
 #endif
 

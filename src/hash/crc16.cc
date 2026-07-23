@@ -79,10 +79,4 @@ static const uint16_t crc16tab[256] = {
     0x6e17,0x7e36,0x4e55,0x5e74,0x2e93,0x3eb2,0x0ed1,0x1ef0
 };
 
-uint16_t crc16(const void* p, size_t n, uint16_t crc) {
-    const uint8_t* s = (const uint8_t*) p;
-    while (n--) {
-        crc = (crc << 8) ^ crc16tab[((crc >> 8) ^ *s++) & 0x00ff];
-    }
-    return crc;
-}
+uint16_t crc16(const void* p, size_t n, uint16_t crc) { __builtin_trap() /* STUB: not implemented */; }

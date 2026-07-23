@@ -2,3 +2,5 @@
 build
 lib
 config.h
+
+compile_commands.json
